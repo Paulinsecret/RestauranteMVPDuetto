@@ -151,3 +151,12 @@ header{background:#1e171c;color:var(--paper)}
   .intro{display:block}.intro p{margin-top:14px}
   .starter .spread{grid-template-columns:1fr;gap:14px}.starter h2{font-size:30px}
 }
+.starter h2{font-size:clamp(21px,2.7vw,42px)}
+@media(max-width:760px){
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  .page-scroll{flex:1;min-height:0;overflow:auto;scroll-behavior:smooth}
+  .mobile-bar:not([hidden]){position:static;flex:none}
+  footer{padding-bottom:0}
+  .starter h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){.page-scroll{scroll-behavior:auto}}
