@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 290">
+<g stroke="#301136" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- Linha do cabo que acompanha a ilustração -->
+<path d="M314 170q40 27 18 60t27 36q30 2 33-24" fill="none" stroke="#e3a7b5"/>
+<g transform="rotate(-7 205 150)">
+<path d="M92 147C61 43 166 4 235 20q100 14 97 126l-17 5Q323 55 237 39C161 18 92 68 110 146Z" fill="#e95946"/>
+<path d="M104 90q17-57 85-64" fill="none" stroke="#fff0d5" stroke-width="4"/>
+<!-- Pão, queijo, carne e base da figura -->
+<path d="M100 190q80 11 219-4l-4 26q-4 28-103 32-106 6-114-27Z" fill="#edab6a"/>
+<path d="M111 221q98 22 191-2" fill="none" stroke="#a34c3b" stroke-width="3"/>
+<path d="M98 167q8-15 22-9 88-13 184-3 23 2 22 20 3 21-24 25-95 21-194-1-23-6-10-32Z" fill="#714044"/>
+<path d="m97 160 110-8 113 4-7 15-38 1-26 24-40-18-70 4-17-9-21 2Z" fill="#ffc04f"/>
+<path d="M98 151q8-11 19-5t25-2q13-8 31-2t31-4q18-9 34-3t34-4q21-5 39 0l8 19q-6 16-29 11-16-3-28 5-14 10-34 3-16-4-28 3-16 9-38 1-15-6-29 0-21 5-34-6Z" fill="#c94a34"/>
+<path d="M94 142q1-59 59-83 48-22 98-5 58 14 69 73 4 16-12 21-90 22-202 12-16-2-12-18Z" fill="#f4c386"/>
+<g fill="none" stroke="#ac6651" stroke-width="3.7"><path d="m144 94 6-5m22-11 5 1m19-11 7 3m29 5 6 5m20-1 5 4m13 13 5 2m-118 13 6-3m31-14 5 2"/></g>
+<!-- Rosto e conchas do fone -->
+<path d="M173 123q6-10 14-2m43-3q5-10 13-2m-43 8q8 11 18-2" fill="none"/>
+<path d="M91 117q12-9 20 1 9 23 10 49-1 13-16 15l-9-1q-17-11-17-42 0-16 12-22Z" fill="#e75b4e"/>
+<path d="M104 117q-5 31 7 59m204-67q15-9 25 4 10 14 7 39-1 17-18 22l-13-1q-12-8-11-29 0-26 10-35Z" fill="#db5246"/>
+<path d="M331 115q8 25 1 48" fill="none" stroke="#ffe4bb"/>
+</g>
+<g fill="none" stroke="#ebabb9" stroke-width="4"><path d="m43 123-8-9m14-7-3-11m323 3 9-7m-5 21 11-2M42 190l-2-24 18-8 2 22"/><path d="M38 189q-11-4-11 4t11 2m20-14q-11-4-11 4t11 2"/></g>
+</g></svg>
