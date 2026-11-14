@@ -19,3 +19,44 @@ if ('IntersectionObserver' in window) {
     document.querySelectorAll('.cutout, .spread > *, .record').forEach(element => motionObserver.observe(element));
   }
 }
+
+const hours = document.querySelector('.hours');
+const statusLine = hours.querySelector('.live');
+const days = Array.from(hours.querySelectorAll('[data-day]'));
+const localTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'America/Sao_Paulo',
+  weekday: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23'
+});
+
+function updateHours(now = new Date()) {
+  const parts = Object.fromEntries(localTime.formatToParts(now).map(part => [part.type, part.value]));
+  const dayIndex = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parts.weekday);
+  const minutes = Number(parts.hour) * 60 + Number(parts.minute);
+  const today = days.find(row => Number(row.dataset.day) === dayIndex);
+  const open = Boolean(today.dataset.opens) && minutes >= Number(today.dataset.opens) && minutes < Number(today.dataset.closes);
+  for (const row of days) {
+    if (row === today) row.setAttribute('aria-current', 'date');
+    else row.removeAttribute('aria-current');
+  }
+  hours.classList.toggle('is-open', open);
+  const label = 'Ao vivo · ' + (open ? 'Aberto agora' : 'Fechado agora');
+  if (statusLine.textContent !== label) statusLine.textContent = label;
+  statusLine.hidden = false;
+}
+updateHours();
+setInterval(updateHours, 15000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateHours();
+});
+
+const starterVideo = document.querySelector('.starter video');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const videoObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) starterVideo.play().catch(() => {});
+    else starterVideo.pause();
+  }, { threshold: 0.25 });
+  videoObserver.observe(starterVideo);
+}
