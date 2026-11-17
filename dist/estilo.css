@@ -128,9 +128,9 @@ header{background:#1e171c;color:var(--paper)}
 .intro{display:flex;gap:5vw;align-items:center;justify-content:space-between;padding:clamp(36px,4vw,68px) 0}
 .intro h1{font-size:clamp(48px,6vw,96px)}
 .intro p{max-width:34ch}
-.products article:first-child{background:#831f21;color:#fff2dc}
-.products article:first-child h2{color:inherit}
-.products article:nth-child(2){background:#f4e8d4}
+.products article:first-of-type{background:#831f21;color:#fff2dc}
+.products article:first-of-type h2{color:inherit}
+.products article:nth-of-type(2){background:#f4e8d4}
 .starter .spread{grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);padding-block:clamp(24px,3vw,52px)}
 .starter h2{font-size:clamp(28px,3.6vw,56px)}
 .starter video{background:#1a111c}
@@ -160,3 +160,47 @@ header{background:#1e171c;color:var(--paper)}
   .starter h2{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){.page-scroll{scroll-behavior:auto}}
+
+/* Personagens que acompanham os espaços editoriais. */
+.doodle { width: clamp(92px, 12vw, 180px); height: auto; pointer-events: none; }
+.flavor-friend { position: absolute; left: 9%; top: 24%; transform: rotate(-12deg); }
+.flavor-friend-right { position: absolute; right: 8%; top: 35%; transform: rotate(10deg); }
+.menu-heading, .recommendations, .room-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.menu-heading .doodle { width: clamp(90px, 10vw, 140px); transform: rotate(8deg); }
+.recommendations { padding-block: clamp(36px, 5vw, 80px); }
+.recommendations h1 { font-size: clamp(42px, 6.3vw, 96px); }
+.recommendations h1 a:hover { color: var(--purple); }
+.recommendations .doodle { transform: rotate(12deg); }
+.products .spread .product-friend { width: clamp(88px, 10vw, 145px); height: auto; aspect-ratio: auto; margin: 24px 0 0 auto; transform: rotate(-8deg); }
+.products article:first-of-type .product-friend { filter: brightness(0) invert(.92); }
+.room-foot .doodle { width: 110px; }
+.menu-carousel { position: relative; }
+.menu-arrow { display: none; }
+
+/* Trilho claro com o puxador roxo da marca. */
+html, .page-scroll { scrollbar-color: var(--purple) #eee2d2; scrollbar-width: thin; }
+html::-webkit-scrollbar, .page-scroll::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-track, .page-scroll::-webkit-scrollbar-track { background: #eee2d2; }
+html::-webkit-scrollbar-thumb, .page-scroll::-webkit-scrollbar-thumb { background: var(--purple); border: 2px solid #eee2d2; border-radius: 10px; }
+html::-webkit-scrollbar-thumb:hover, .page-scroll::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+@media (max-width: 760px) {
+  .panels { scrollbar-width: none; -ms-overflow-style: none; }
+  .panels::-webkit-scrollbar { display: none; }
+  .panels:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+  .menu-arrow:not([hidden]) { display: grid; place-items: center; position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 46px; height: 60px; padding: 0; border: 1px solid #ffffff50; border-radius: 8px; background: #000000a8; color: #fff; cursor: pointer; }
+  .menu-arrow span { font: 42px/1 Arial, sans-serif; margin-top: -4px; }
+  .menu-arrow.previous { left: -10px; }
+  .menu-arrow.next { right: -10px; }
+  .menu-arrow:disabled { opacity: .3; cursor: default; }
+  .menu-arrow:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .menu-heading { gap: 10px; }
+  .menu-heading h2 { font-size: clamp(40px, 9vw, 60px); }
+  .menu-heading .doodle { width: 82px; }
+  .recommendations { gap: 8px; }
+  .recommendations h1 { font-size: clamp(30px, 7.7vw, 52px); }
+  .recommendations .doodle { width: 70px; flex: none; }
+  .flavor-friend { width: 60px; left: 2%; top: 23%; }
+  .flavor-friend-right { width: 60px; right: 1%; top: 29%; }
+  .room-foot .doodle { width: 80px; }
+}

@@ -60,3 +60,38 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }, { threshold: 0.25 });
   videoObserver.observe(starterVideo);
 }
+
+const menuPanels = document.querySelector('#menu-panels');
+const previousCategory = document.querySelector('.menu-arrow.previous');
+const nextCategory = document.querySelector('.menu-arrow.next');
+const categoryCards = Array.from(menuPanels.querySelectorAll('.panel'));
+
+function updateCategoryButtons() {
+  const maximum = menuPanels.scrollWidth - menuPanels.clientWidth;
+  previousCategory.hidden = maximum < 2;
+  nextCategory.hidden = maximum < 2;
+  previousCategory.disabled = menuPanels.scrollLeft < 2;
+  nextCategory.disabled = menuPanels.scrollLeft >= maximum - 2;
+}
+
+function changeCategory(direction) {
+  const gap = parseFloat(getComputedStyle(menuPanels).gap) || 0;
+  const step = categoryCards[0].getBoundingClientRect().width + gap;
+  const index = Math.round(menuPanels.scrollLeft / step);
+  menuPanels.scrollTo({
+    left: (index + direction) * step,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
+}
+
+previousCategory.addEventListener('click', () => changeCategory(-1));
+nextCategory.addEventListener('click', () => changeCategory(1));
+menuPanels.addEventListener('scroll', updateCategoryButtons, { passive: true });
+menuPanels.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    changeCategory(event.key === 'ArrowRight' ? 1 : -1);
+  }
+});
+window.addEventListener('resize', updateCategoryButtons);
+updateCategoryButtons();
