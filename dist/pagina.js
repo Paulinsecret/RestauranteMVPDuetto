@@ -3,6 +3,10 @@ const mobileBar = document.querySelector('.mobile-bar');
 
 if ('IntersectionObserver' in window) {
   const actionsObserver = new IntersectionObserver(([entry]) => {
+    if (!openingActions.offsetParent) {
+      mobileBar.hidden = true;
+      return;
+    }
     mobileBar.hidden = entry.boundingClientRect.bottom > 0;
   });
   actionsObserver.observe(openingActions);
