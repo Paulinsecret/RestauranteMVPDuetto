@@ -1,0 +1,479 @@
+/* ==========================================================================
+   3. HUB (LINKTREE) — Carregado EXCLUSIVAMENTE em /links
+   Desenhado para caber em 100dvh sem rolagem em telas >= 560px (em pé) e
+   >= 320px (deitado), mas com overflow-y: auto seguro para zoom/acessibilidade.
+   ========================================================================== */
+
+html,
+.hub-body {
+  min-height: 100svh;
+  min-height: 100dvh;
+  background: var(--color-purple);
+  color: var(--color-paper);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.mobile-hub {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-purple);
+  color: var(--color-paper);
+  overflow: hidden;
+}
+
+.mobile-hub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#f8f3e61c 1px, transparent 1.5px);
+  background-size: 13px 13px;
+  -webkit-mask-image: linear-gradient(#000, transparent 72%);
+  mask-image: linear-gradient(#000, transparent 72%);
+  pointer-events: none;
+}
+
+.mobile-hub::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--color-red);
+}
+
+/* Container base (celular em pé < 600px e centralizado em telas maiores) */
+.hub-shell {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 480px);
+  height: 100svh;
+  height: 100dvh;
+  min-height: 550px;
+  max-height: 880px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1.2dvh, 12px);
+  padding-top: max(clamp(12px, 2dvh, 20px), env(safe-area-inset-top));
+  padding-right: max(clamp(14px, 4.8vw, 24px), env(safe-area-inset-right));
+  padding-bottom: max(clamp(10px, 1.6dvh, 16px), env(safe-area-inset-bottom));
+  padding-left: max(clamp(14px, 4.8vw, 24px), env(safe-area-inset-left));
+}
+
+.hub-brand-col {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 1dvh, 10px);
+}
+
+.hub-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hub-logo {
+  width: clamp(102px, 15.5dvh, 144px);
+  height: auto;
+  padding: clamp(5px, 0.9dvh, 8px) clamp(10px, 1.5dvh, 14px);
+  background: var(--color-paper);
+  border-radius: 4px 20px 4px 20px;
+  box-shadow: var(--shadow-badge);
+}
+
+.hub-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hub-copy {
+  min-width: 0;
+}
+
+.hub-intro h1 {
+  max-width: 11ch;
+  color: var(--color-paper);
+  font: 900 clamp(27px, min(9.2vw, 5.1dvh), 45px) / 0.92 var(--font-display);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  text-shadow: 2px 3px 0 var(--color-purple-deep);
+}
+
+.hub-character {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 clamp(62px, 11dvh, 94px);
+  width: clamp(62px, 11dvh, 94px);
+  height: clamp(64px, 11.4dvh, 98px);
+  padding: 4px;
+  object-fit: contain;
+  transform: rotate(7deg);
+  border-radius: 50%;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-badge);
+}
+
+/* Card de links */
+.hub-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 468px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: clamp(22px, 3.4dvh, 34px) clamp(11px, 3.6vw, 16px) clamp(10px, 1.6dvh, 14px);
+  border: 1px solid #ffffffa6;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-hub-card);
+}
+
+.hub-card::before {
+  content: "";
+  position: absolute;
+  top: clamp(9px, 1.4dvh, 13px);
+  left: 16px;
+  width: 24px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--color-red);
+  box-shadow: 32px 0 0 var(--color-purple);
+}
+
+.hub-links {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: clamp(5px, 1dvh, 9px);
+}
+
+.hub-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 46px 0 13px;
+  border: 0;
+  border-radius: var(--radius-hub-btn);
+  background: var(--color-ink);
+  color: #fff8ed;
+  font-size: clamp(13.5px, 1.85dvh, 15px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 0 #261e2030;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.hub-link:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.1) brightness(1.05);
+}
+
+.hub-link:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 3px;
+}
+
+.hub-link--more {
+  border: 1px solid #d7b7df;
+}
+
+.hub-link-photo,
+.hub-link-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hub-link-photo {
+  object-fit: cover;
+  object-position: center 48%;
+  transition: transform 0.3s ease;
+}
+
+.hub-link:hover .hub-link-photo {
+  transform: scale(1.035);
+}
+
+.hub-link-shade {
+  background: linear-gradient(90deg, #1c1518e8 0%, #1c1518a8 58%, #1c151833 100%);
+}
+
+.hub-link--primary .hub-link-shade {
+  background: linear-gradient(90deg, #8f1c17ed 0%, #8f1c17a8 60%, #1c151833 100%);
+}
+
+.hub-link--more .hub-link-shade {
+  background: linear-gradient(90deg, #351044ee 0%, #411354b8 63%, #1c151833 100%);
+}
+
+.hub-link-label {
+  position: relative;
+  text-shadow: 0 1px 5px #0009;
+}
+
+.hub-icon {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  width: clamp(28px, 4.2dvh, 36px);
+  height: clamp(28px, 4.2dvh, 36px);
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid #fff8ed38;
+  border-radius: 8px;
+  background: #100d10a8;
+  box-shadow: 0 2px 7px #0005;
+  color: #fff8ed;
+  backdrop-filter: blur(2px);
+}
+
+.hub-icon svg {
+  width: 78%;
+  height: 78%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hub-icon .hub-icon-accent {
+  stroke: #f08d79;
+  stroke-width: 2.3;
+}
+
+.hub-icon .hub-icon-accent-fill {
+  fill: #f08d79;
+  stroke: none;
+}
+
+.hub-link--primary .hub-icon .hub-icon-accent {
+  stroke: #ffd5a1;
+}
+
+.hub-link--primary .hub-icon .hub-icon-accent-fill {
+  fill: #ffd5a1;
+}
+
+.hub-link--whatsapp .hub-icon svg {
+  stroke: #25d366;
+}
+
+.hub-link--whatsapp .hub-icon .hub-icon-accent {
+  stroke: #a5f2bb;
+}
+
+.hub-link--maps .hub-icon svg > path:first-of-type {
+  stroke: url(#mapsIconGradient);
+  stroke-width: 2.5;
+}
+
+.hub-link--maps .hub-icon .hub-icon-accent {
+  stroke: #34a853;
+}
+
+.hub-link--maps .hub-icon .hub-icon-accent-fill {
+  fill: #fbbc05;
+}
+
+.hub-link--instagram .hub-icon svg > path:not(.hub-icon-accent):not(.hub-icon-accent-fill) {
+  stroke: url(#instagramIconGradient);
+  stroke-width: 2.25;
+}
+
+.hub-link--instagram .hub-icon .hub-icon-accent {
+  stroke: #962fbf;
+}
+
+.hub-link--instagram .hub-icon .hub-icon-accent-fill {
+  fill: #d62976;
+}
+
+/* Faixa neutra de patrocinadores / parceiros */
+.hub-sponsors {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 0.7dvh, 6px);
+  padding: clamp(6px, 1dvh, 9px) 10px;
+  border: 1px solid #f8f3e629;
+  border-radius: 14px 5px 14px 5px;
+  background: #260a33b3;
+  backdrop-filter: blur(4px);
+}
+
+.hub-sponsors-title {
+  font-size: clamp(9px, 1.2dvh, 10.5px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #f8f3e6bd;
+  text-align: center;
+}
+
+.hub-sponsors-list {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  align-items: center;
+}
+
+.hub-sponsor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(24px, 3.6dvh, 32px);
+  padding: 2px 3px;
+  border-radius: 7px;
+  background: #f8f3e60f;
+  border: 1px dashed #f8f3e63d;
+  color: #f8f3e6cc;
+}
+
+.hub-sponsor img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.hub-sponsor-placeholder {
+  font-size: clamp(8.5px, 2.2vw, 10px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hub-sponsor-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Tablet e Desktop (>= 600px) */
+@media (min-width: 600px) {
+  .hub-shell {
+    width: min(100%, 510px);
+  }
+}
+
+/* Tela alta e estreita: garante que o card nunca estique exageradamente */
+@media (max-aspect-ratio: 3/4) {
+  .hub-card {
+    max-height: 460px;
+  }
+}
+
+/* PRIORIDADE POR ALTURA/ORIENTAÇÃO: Celular deitado (ex.: 667x375, 844x390) */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hub-shell {
+    width: min(100%, 920px);
+    height: 100svh;
+    height: 100dvh;
+    min-height: 310px;
+    max-height: none;
+    display: grid;
+    grid-template-columns: minmax(205px, 0.85fr) minmax(0, 1.35fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: clamp(8px, 2dvh, 12px) clamp(14px, 2.4vw, 24px);
+    align-items: stretch;
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .hub-brand-col {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .hub-header {
+    align-items: flex-start;
+  }
+
+  .hub-logo {
+    width: clamp(96px, 24dvh, 126px);
+  }
+
+  .hub-intro h1 {
+    font-size: clamp(22px, 7.2dvh, 32px);
+  }
+
+  .hub-character {
+    flex: 0 0 clamp(52px, 15dvh, 72px);
+    width: clamp(52px, 15dvh, 72px);
+    height: clamp(54px, 15.5dvh, 74px);
+  }
+
+  .hub-card {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    max-height: none;
+    padding: 22px 12px 10px;
+  }
+
+  .hub-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .hub-link {
+    font-size: clamp(12.5px, 3.4dvh, 14.5px);
+    padding: 0 40px 0 11px;
+  }
+
+  .hub-icon {
+    right: 6px;
+    width: clamp(26px, 7.2dvh, 32px);
+    height: clamp(26px, 7.2dvh, 32px);
+  }
+
+  .hub-sponsors {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 6px 8px;
+  }
+
+  .hub-sponsors-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .hub-sponsor {
+    height: clamp(22px, 6dvh, 28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-link,
+  .hub-link-photo {
+    transition: none;
+  }
+}

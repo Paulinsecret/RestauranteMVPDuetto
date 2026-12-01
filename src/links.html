@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+{{headCommon}}
+  <link rel="stylesheet" href="/css/hub.css">
+</head>
+<body class="hub-body">
+  <main class="mobile-hub" id="inicio-links" aria-labelledby="hub-title">
+    <div class="hub-shell">
+      <div class="hub-brand-col">
+        <header class="hub-header">
+          <img class="hub-logo" src="/assets/marca.png" width="144" height="54" alt="{{marca.nome}}">
+        </header>
+        <section class="hub-intro">
+          <div class="hub-copy">
+            <h1 id="hub-title">{{marca.slogan}}</h1>
+          </div>
+          <img class="hub-character" src="/assets/personagem-burger.svg" width="96" height="100" alt="" aria-hidden="true">
+        </section>
+      </div>
+
+      <div class="hub-card">
+        <nav class="hub-links" aria-label="Links da {{marca.nome}}">
+{{hubLinksHtml}}
+        </nav>
+      </div>
+
+      <footer class="hub-sponsors" aria-label="Espaço para parceiros e patrocinadores">
+        <span class="hub-sponsors-title">{{hub.patrocinadoresTitulo}}</span>
+        <ul class="hub-sponsors-list">
+{{patrocinadoresHtml}}
+        </ul>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

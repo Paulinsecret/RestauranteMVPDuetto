@@ -1,0 +1,75 @@
+/* ==========================================================================
+   1. DESIGN TOKENS — Fonte única da verdade visual da Duetto
+   Breakpoints de referência da arquitetura:
+   - Celular deitado (prioridade por altura): (orientation: landscape) and (max-height: 540px)
+   - Base (< 600px): celular em pé
+   - Tablet (>= 600px): tablet em pé e janelas médias
+   - Desktop (>= 1024px): tablet deitado e monitores
+   - Tela alta/estreita: (min-width: 600px) and (max-aspect-ratio: 3/4)
+   ========================================================================== */
+
+@font-face {
+  font-family: Fraunces;
+  src: url(/assets/fraunces.woff2) format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url(/assets/inter-regular.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url(/assets/inter-semibold.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  /* Paleta semântica */
+  --color-paper: #f8f3e6;
+  --color-cream: #f4e8d4;
+  --color-warm: #f3e8d8;
+  --color-surface-light: #fffdf7;
+  --color-ink: #261e20;
+  --color-header: #1e171c;
+  --color-red: #a5241b;
+  --color-crimson: #831f21;
+  --color-crimson-text: #fff2dc;
+  --color-purple: #411354;
+  --color-purple-deep: #25102f;
+  --color-border: #c9bdaf;
+  --color-border-soft: #ddcfc1;
+  --color-border-muted: #847b74;
+  --color-outline-on-dark: #b69d99;
+  --color-highlight-row: #eee2d2;
+  --color-open: #287338;
+  --color-open-glow: #458342;
+  --color-closed: #746c66;
+  --color-seam-light: #dd7065;
+
+  /* Tipografia */
+  --font-display: "Cooper Black", "Cooper Std Black", Fraunces, Georgia, serif;
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+  --font-serif-accent: Georgia, serif;
+
+  /* Espaçamentos, raios e formas */
+  --space-pad: clamp(18px, 5vw, 76px);
+  --container-max: 1500px;
+  --radius-pill: 32px;
+  --radius-card: 26px 7px 26px 7px;
+  --radius-hub-btn: 5px 14px 5px 14px;
+  --header-scroll-offset: 84px;
+  --mobile-bar-height: 70px;
+
+  /* Sombras */
+  --shadow-badge: 4px 4px 0 var(--color-red);
+  --shadow-hub-card: 0 8px 0 #281032, 0 16px 32px #1d0d2466;
+
+  /* Máscara vetorial do hambúrguer em destaque */
+  --burger-cutout: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20270%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M12%2097%20Q19%2067%2060%2048%20Q100%2028%20159%2035%20Q230%2033%20256%2065%20Q268%2075%20273%2099%20L277%20106%20270%20115%20279%20124%20268%20133%20285%20140%20300%20160%20294%20163%20275%20157%20277%20169%20263%20174%20272%20182%20282%20196%20282%20222%20Q286%20238%20264%20240%20L53%20243%20Q25%20244%2017%20226%20L11%20208%2016%20193%2012%20181%2019%20171%2012%20164%2011%20156%202%20152%200%20143%2010%20135%203%20132%201%20122%2010%20117%2014%20108Z%22%2F%3E%3C%2Fsvg%3E");
+}

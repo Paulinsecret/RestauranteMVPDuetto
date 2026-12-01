@@ -1,0 +1,217 @@
+/* ==========================================================================
+   2. RESET & COMPONENTES COMPARTILHADOS
+   Alterar .btn, .actions, .wrap, .doodle ou .seam aqui reflete em todo o projeto.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-scroll-offset);
+  scrollbar-color: var(--color-purple) var(--color-highlight-row);
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--color-highlight-row);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--color-purple);
+  border: 2px solid var(--color-highlight-row);
+  border-radius: 10px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--color-red);
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 16px/1.55 var(--font-sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+ul {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font: 900 clamp(38px, 6.2vw, 104px) / 0.96 var(--font-display);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+p,
+address {
+  max-width: 39ch;
+}
+
+address {
+  font-style: normal;
+}
+
+img,
+video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+video:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Container responsivo seguro contra notch lateral */
+.wrap {
+  width: min(
+    calc(100% - 2 * var(--space-pad) - env(safe-area-inset-left) - env(safe-area-inset-right)),
+    var(--container-max)
+  );
+  margin-inline: auto;
+}
+
+/* Acessibilidade: pular para o conteúdo */
+.skip {
+  position: absolute;
+  z-index: 50;
+  left: 20px;
+  top: 0;
+  transform: translateY(-150%);
+  padding: 10px 14px;
+  background: #fff;
+  color: var(--color-ink);
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Sistema unificado de botões (usa peso 600 real carregado da Inter) */
+.btn {
+  display: inline-grid;
+  place-items: center;
+  text-align: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font: 600 15px/1.2 var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn--primary {
+  background: var(--color-red);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--color-purple);
+}
+
+.btn--secondary {
+  background: var(--color-purple);
+  color: #fff;
+}
+
+.btn--secondary:hover {
+  background: var(--color-red);
+}
+
+.btn--outline {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 14px;
+  background: transparent;
+  color: var(--color-paper);
+  border-color: var(--color-outline-on-dark);
+}
+
+.btn--outline:hover {
+  background: var(--color-purple);
+  border-color: var(--color-purple);
+}
+
+.btn--light {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.btn--light:hover {
+  background: #fff;
+}
+
+/* Par de botões de ação lado a lado */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 365px);
+}
+
+/* Link textual sublinhado */
+.under {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  font-weight: 600;
+}
+
+/* Ilustrações editoriais dos personagens */
+.doodle {
+  width: clamp(82px, 11vw, 172px);
+  height: auto;
+  pointer-events: none;
+}
+
+/* Costura decorativa entre seções */
+.seam {
+  position: absolute;
+  width: clamp(90px, 16vw, 230px);
+  top: 0;
+  left: 9%;
+  transform: translateY(-45%) rotate(7deg);
+  stroke: var(--color-red);
+  stroke-width: 3;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn {
+    transition: none;
+  }
+}

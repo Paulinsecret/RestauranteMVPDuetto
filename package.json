@@ -1,0 +1,11 @@
+{
+  "name": "duetto-site",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && node dev-server.mjs",
+    "test": "node build.mjs && node testes/layout.mjs"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "siteUrl": "https://restaurantemvpduetto.vercel.app",
+  "marca": {
+    "nome": "Duetto",
+    "slogan": "Hoje é dia de Duetto.",
+    "cozinha": "Hambúrguer artesanal",
+    "descricaoSite": "Conheça os hambúrgueres artesanais da Duetto. Visite o salão na Rua Porto Velho, 200, em Jardim Cumbica, Guarulhos, ou peça pelo iFood.",
+    "descricaoCurta": "Hambúrguer artesanal em Jardim Cumbica, Guarulhos. Vem pra nossa mesa ou pede em casa.",
+    "descricaoLinks": "Links oficiais da Duetto em Jardim Cumbica, Guarulhos: peça pelo delivery, veja o cardápio, endereço, WhatsApp e site completo."
+  },
+  "contato": {
+    "telefoneSchema": "+5511921574372",
+    "whatsappUrl": "https://wa.me/5511921574372",
+    "ifoodUrl": "https://www.ifood.com.br/delivery/guarulhos-sp/duetto-jardim-cumbica/b2f6f388-6ca5-4749-bfcc-d9dcbf2108ee",
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=Duetto%2C+Rua+Porto+Velho%2C+200%2C+Jardim+Cumbica%2C+Guarulhos%2C+SP",
+    "instagramHandle": "@duettoficial_",
+    "instagramUrl": "https://www.instagram.com/duettoficial_/",
+    "sameAsExtras": [
+      "https://linktr.ee/duettoficial"
+    ]
+  },
+  "endereco": {
+    "rua": "Rua Porto Velho, 200",
+    "bairro": "Jardim Cumbica",
+    "cidade": "Guarulhos",
+    "uf": "SP",
+    "cep": "07240-060",
+    "pais": "BR",
+    "latitude": -23.448994,
+    "longitude": -46.4399428,
+    "resumoDias": "De terça a domingo"
+  },
+  "horarios": [
+    { "diaIndex": 0, "dia": "Domingo", "texto": "18h30 às 23h", "abre": 1110, "fecha": 1380 },
+    { "diaIndex": 1, "dia": "Segunda", "texto": "Fechado", "abre": null, "fecha": null },
+    { "diaIndex": 2, "dia": "Terça", "texto": "18h30 às 23h", "abre": 1110, "fecha": 1380 },
+    { "diaIndex": 3, "dia": "Quarta", "texto": "18h30 às 23h", "abre": 1110, "fecha": 1380 },
+    { "diaIndex": 4, "dia": "Quinta", "texto": "18h30 às 00h", "abre": 1110, "fecha": 1440 },
+    { "diaIndex": 5, "dia": "Sexta", "texto": "18h30 às 00h", "abre": 1110, "fecha": 1440 },
+    { "diaIndex": 6, "dia": "Sábado", "texto": "18h30 às 00h", "abre": 1110, "fecha": 1440 }
+  ],
+  "categoriasCardapio": [
+    {
+      "titulo": "Hambúrgueres",
+      "imagem": "/assets/hero.webp",
+      "ariaLabel": "Hambúrgueres — abrir cardápio da Duetto no iFood"
+    },
+    {
+      "titulo": "Entradas",
+      "imagem": "/assets/entrada.webp",
+      "ariaLabel": "Entradas — abrir cardápio da Duetto no iFood"
+    },
+    {
+      "titulo": "Bebidas",
+      "imagem": "/assets/bebida.webp",
+      "ariaLabel": "Bebidas — abrir cardápio da Duetto no iFood"
+    }
+  ],
+  "recomendacoes": [
+    {
+      "id": "duplo-melt",
+      "titulo": "Duplo Melt",
+      "descricao": "Duas carnes, cheddar cremoso, cebola caramelizada e farofa de bacon crocante.",
+      "imagem": "/assets/melt-1080.webp",
+      "alt": "Camadas de cheddar e carne do Duplo Melt",
+      "mascote": "/assets/personagem-copo.svg",
+      "reverso": false
+    },
+    {
+      "id": "catubacon",
+      "titulo": "Duetto Catubacon",
+      "descricao": "Cheddar entre as duas carnes, maionese, Catupiry e bacon por cima.",
+      "imagem": "/assets/catubacon-1080.webp",
+      "alt": "Duetto Catubacon com bacon e Catupiry sobre as duas carnes",
+      "mascote": "/assets/personagem-burger.svg",
+      "reverso": true
+    }
+  ],
+  "hub": {
+    "links": [
+      {
+        "rotulo": "Pedir pelo delivery",
+        "ariaLabel": "Pedir pelo delivery no iFood",
+        "destino": "ifoodUrl",
+        "externo": true,
+        "variante": "primary",
+        "thumb": "/assets/thumbs/delivery.webp",
+        "icone": "delivery"
+      },
+      {
+        "rotulo": "Ver o cardápio",
+        "ariaLabel": null,
+        "destino": "/#cardapio",
+        "externo": false,
+        "variante": "default",
+        "thumb": "/assets/thumbs/cardapio.webp",
+        "icone": "cardapio"
+      },
+      {
+        "rotulo": "Endereço",
+        "ariaLabel": null,
+        "destino": "mapsUrl",
+        "externo": true,
+        "variante": "maps",
+        "thumb": "/assets/thumbs/endereco.webp",
+        "icone": "maps"
+      },
+      {
+        "rotulo": "WhatsApp",
+        "ariaLabel": null,
+        "destino": "whatsappUrl",
+        "externo": true,
+        "variante": "whatsapp",
+        "thumb": "/assets/thumbs/whatsapp.webp",
+        "icone": "whatsapp"
+      },
+      {
+        "rotulo": "Instagram",
+        "ariaLabel": null,
+        "destino": "instagramUrl",
+        "externo": true,
+        "variante": "instagram",
+        "thumb": "/assets/thumbs/instagram.webp",
+        "icone": "instagram"
+      },
+      {
+        "rotulo": "Conheça o site completo",
+        "ariaLabel": null,
+        "destino": "/",
+        "externo": false,
+        "variante": "more",
+        "thumb": "/assets/thumbs/site.webp",
+        "icone": "site"
+      }
+    ],
+    "patrocinadoresTitulo": "Parceiros · Espaço demonstrativo",
+    "patrocinadores": [
+      { "nome": "Seu logo aqui", "logo": null, "url": null },
+      { "nome": "Seu logo aqui", "logo": null, "url": null },
+      { "nome": "Seu logo aqui", "logo": null, "url": null },
+      { "nome": "Seu logo aqui", "logo": null, "url": null }
+    ]
+  }
+}

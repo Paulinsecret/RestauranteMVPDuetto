@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+{{headCommon}}
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+{{schemaJson}}
+  </script>
+</head>
+<body class="site-body" id="inicio">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap mast">
+      <a href="#inicio" class="logo" aria-label="{{marca.nome}}, início">
+        <img src="/assets/marca.png" width="130" height="49" alt="{{marca.nome}}">
+      </a>
+      <nav class="mast-nav" aria-label="Navegação principal">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#salao">Salão</a>
+        <a href="#musica">Música</a>
+        <a href="#visite">Visite</a>
+        <a href="/links" class="mast-links-shortcut">Links rápidos</a>
+      </nav>
+      <div id="hero-actions" class="mast-actions">
+        <div class="actions">
+          <a class="btn btn--outline" href="{{contato.mapsUrl}}" target="_blank" rel="noopener noreferrer">Como chegar</a>
+          <a class="btn btn--outline" href="{{contato.ifoodUrl}}" target="_blank" rel="noopener noreferrer">Pedir delivery</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="opening-title">
+      <figure class="panorama">
+        <img src="/assets/capa-duetto.webp" width="1440" height="1080" fetchpriority="high" alt="Hambúrguer artesanal da {{marca.nome}} com bacon, queijo derretido e batatas">
+      </figure>
+      <div class="wrap intro">
+        <h1 id="opening-title">{{marca.slogan}}</h1>
+        <p>{{marca.descricaoCurta}}</p>
+      </div>
+    </section>
+
+    <section class="flavor" aria-label="O sabor da {{marca.nome}}">
+      <svg class="seam" viewBox="0 0 220 110" fill="none" aria-hidden="true">
+        <path d="M4 17c26 0 44 12 58 30s33 34 58 28c29-6 37-37 21-42s-33 22-17 43c14 20 47 26 92 12" pathLength="1"/>
+        <path d="m196 70 5-8m7 14 8-4"/>
+      </svg>
+      <svg class="taste-caption" viewBox="0 0 450 76" role="img" aria-label="Direto da nossa chapa">
+        <defs><path id="arc" d="M15 66Q225 5 435 66"/></defs>
+        <text><textPath href="#arc" startOffset="50%" text-anchor="middle">Direto da nossa chapa</textPath></text>
+      </svg>
+      <img class="doodle flavor-friend" src="/assets/personagem-batata.svg" alt="" loading="lazy" aria-hidden="true">
+      <img class="doodle flavor-friend-right" src="/assets/personagem-copo.svg" alt="" loading="lazy" aria-hidden="true">
+      <div class="cutout">
+        <img src="/assets/hero.webp" alt="Hambúrguer com queijo derretido e bacon crocante">
+        <svg class="flourish" viewBox="0 0 240 80" fill="none" aria-hidden="true">
+          <path pathLength="1" d="M3 57C45 73 112 64 134 37c26-33-26-30-22 3 4 26 63 27 124-22"/>
+        </svg>
+      </div>
+      <h2>Cheddar no ponto.<br>Bacon crocante.</h2>
+    </section>
+
+    <section class="menu" id="cardapio">
+      <div class="wrap">
+        <div class="menu-heading">
+          <h2>O cardápio.</h2>
+          <img class="doodle" src="/assets/personagem-burger.svg" alt="" loading="lazy" aria-hidden="true">
+        </div>
+        <div class="menu-carousel">
+          <div class="panels" id="menu-panels" tabindex="0" aria-label="Categorias do cardápio">
+{{categoriasHtml}}
+          </div>
+          <button class="menu-arrow previous" type="button" aria-label="Categoria anterior" aria-controls="menu-panels" hidden>
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button class="menu-arrow next" type="button" aria-label="Próxima categoria" aria-controls="menu-panels" hidden>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="sabores" aria-labelledby="recommendations-title">
+      <div class="recommendations wrap">
+        <h2 class="recommendations-heading" id="recommendations-title">
+          <a href="#duplo-melt">Recomendações<br>da casa.</a>
+        </h2>
+        <img class="doodle" src="/assets/personagem-batata.svg" alt="" loading="lazy" aria-hidden="true">
+      </div>
+{{recomendacoesHtml}}
+    </section>
+
+    <section class="starter">
+      <div class="wrap spread">
+        <video controls loop muted playsinline preload="none" poster="/assets/entradas-poster.jpg" width="960" height="542" aria-label="Preparo das entradas Duetto Julietta e Batata Supreme">
+          <source src="/assets/entradas.mp4" type="video/mp4">
+        </video>
+        <div>
+          <h2>Para começar com tudo.</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="room" id="salao">
+      <div class="wrap spread reverse">
+        <img loading="lazy" src="/assets/salao.jpg" alt="Mesas do salão com o letreiro vermelho e roxo da {{marca.nome}}">
+        <div>
+          <h2>Uma mesa na {{marca.nome}}.</h2>
+          <p>De terça a domingo, a gente te recebe na Rua Porto Velho. Procura o letreiro vermelho e roxo.</p>
+          <div class="hours">
+            <h3>Horários do salão</h3>
+            <p class="live" role="status" hidden></p>
+            <ul>
+{{horariosHtml}}
+            </ul>
+          </div>
+          <div class="room-foot">
+            <a class="under" href="#visite">Ver endereço</a>
+            <img class="doodle" src="/assets/personagem-copo.svg" alt="" loading="lazy" aria-hidden="true">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="music" id="musica">
+      <svg class="seam" viewBox="0 0 220 110" fill="none" aria-hidden="true">
+        <path d="M4 17c26 0 44 12 58 30s33 34 58 28c29-6 37-37 21-42s-33 22-17 43c14 20 47 26 92 12" pathLength="1"/>
+        <path d="m196 70 5-8m7 14 8-4"/>
+      </svg>
+      <div class="record">
+        <img loading="lazy" src="/assets/trio.svg" alt="Batatas percussivas, hambúrguer de fones e copo com pandeiro, desenhados à mão">
+      </div>
+      <h2>O som da {{marca.nome}}.</h2>
+      <p>Nossa playlist está chegando.</p>
+    </section>
+
+    <section class="visit dark" id="visite">
+      <div class="wrap spread">
+        <img loading="lazy" src="/assets/fachada.webp" alt="Fachada da {{marca.nome}} na {{endereco.rua}}">
+        <div>
+          <h2>Vem pra {{marca.nome}}.</h2>
+          <address>{{endereco.rua}}<br>{{endereco.bairro}} · {{endereco.cidade}}, {{endereco.uf}}</address>
+          <p>{{endereco.resumoDias}}</p>
+          <div class="actions">
+            <a class="btn btn--light" href="{{contato.mapsUrl}}" target="_blank" rel="noopener noreferrer">Como chegar</a>
+            <a class="btn btn--light" href="{{contato.ifoodUrl}}" target="_blank" rel="noopener noreferrer">Pedir delivery</a>
+          </div>
+          <a class="under" href="{{contato.whatsappUrl}}" target="_blank" rel="noopener noreferrer">Combinar retirada pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <strong>{{marca.nome}} · {{endereco.bairro}}</strong>
+      <a href="{{contato.instagramUrl}}" target="_blank" rel="noopener noreferrer">{{contato.instagramHandle}}</a>
+      <a href="/links">Links rápidos</a>
+      <a href="#inicio">Voltar ao início</a>
+    </div>
+  </footer>
+
+  <aside class="mobile-bar" hidden aria-label="Visitar ou pedir">
+    <div class="actions">
+      <a class="btn btn--primary" href="{{contato.mapsUrl}}" target="_blank" rel="noopener noreferrer">Como chegar</a>
+      <a class="btn btn--secondary" href="{{contato.ifoodUrl}}" target="_blank" rel="noopener noreferrer">Pedir delivery</a>
+    </div>
+  </aside>
+
+  <script src="/js/site.js" defer></script>
+</body>
+</html>
